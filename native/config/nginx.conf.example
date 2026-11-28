@@ -1,0 +1,14 @@
+server {
+    listen 80;
+    server_name arsip.local;
+    root /srv/arsip/native/public;
+    index index.php;
+    location / { try_files $uri /index.php?$query_string; }
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+    location ~ \.php$ { return 404; }
+    location ~ /\. { deny all; }
+}

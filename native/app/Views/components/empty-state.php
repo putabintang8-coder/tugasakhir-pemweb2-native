@@ -1,0 +1,1 @@
+<div class="empty"><span class="tile-icon"><?php component('icon',['name'=>$icon ?? 'folder']); ?></span><p><?= e($title) ?></p><?php if (isset($description)): ?><small><?= e($description) ?></small><?php endif; ?></div>

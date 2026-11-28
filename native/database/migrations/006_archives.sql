@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS archives (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    reference_number VARCHAR(100) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    classification_id BIGINT NOT NULL,
+    unit_id BIGINT NOT NULL,
+    created_by BIGINT NOT NULL,
+    archive_type VARCHAR(10) NOT NULL CHECK (archive_type IN ('digital','fisik')),
+    confidentiality VARCHAR(15) NOT NULL CHECK (confidentiality IN ('publik','internal','rahasia')),
+    archive_date DATE NOT NULL,
+    status VARCHAR(15) NOT NULL CHECK (status IN ('draft','aktif','inaktif','musnah','permanen')),
+    retention_end_date DATE NULL,
+    physical_location VARCHAR(150) NULL,
+    deleted_at TIMESTAMP NULL,
+    FOREIGN KEY (classification_id) REFERENCES classifications(id),
+    FOREIGN KEY (unit_id) REFERENCES units(id),
+    FOREIGN KEY (created_by) REFERENCES users(id),
+    INDEX archive_scope (classification_id,unit_id,status),
+    FULLTEXT INDEX archive_search (title,description),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

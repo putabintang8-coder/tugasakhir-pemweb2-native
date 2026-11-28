@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS classifications (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    parent_id BIGINT NULL,
+    retention_schedule_id BIGINT NULL,
+    code VARCHAR(30) NOT NULL UNIQUE,
+    name VARCHAR(150) NOT NULL,
+    FOREIGN KEY (parent_id) REFERENCES classifications(id),
+    FOREIGN KEY (retention_schedule_id) REFERENCES retention_schedules(id),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

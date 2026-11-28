@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'email' => 'Masukkan alamat email yang valid.',
+    'confirmed' => 'Konfirmasi kata sandi belum cocok.',
+    'min' => ['string' => ':attribute minimal :min karakter.'],
+    'max' => ['string' => ':attribute maksimal :max karakter.'],
+    'date_format' => ':attribute tidak valid.',
+    'after' => ':attribute harus sesudah :date.',
+    'after_or_equal' => ':attribute harus pada atau sesudah :date.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'boolean' => ':attribute tidak valid.',
+    'exists' => 'Pilihan :attribute tidak ditemukan.',
+    'unique' => ':attribute sudah digunakan.',
+    'in' => 'Pilihan :attribute tidak valid.',
+    'between' => ['numeric' => ':attribute harus antara :min dan :max.'],
+    'attributes' => [
+        'name' => 'Nama', 'email' => 'Email', 'password' => 'Kata sandi', 'token' => 'Token pemulihan',
+        'purpose'=>'Tujuan peminjaman','decision'=>'Keputusan','due_date'=>'Tanggal kembali','next_review_on'=>'Tanggal tinjau berikutnya','q' => 'Kata kunci', 'page' => 'Halaman', 'tag_id' => 'Tag', 'status' => 'Status',
+        'user_id' => 'Pengguna', 'permission' => 'Izin', 'title' => 'Judul arsip', 'description' => 'Deskripsi', 'archive_date' => 'Tanggal arsip',
+        'archive_type' => 'Jenis arsip', 'classification_id' => 'Klasifikasi', 'file' => 'Berkas',
+        'confidentiality' => 'Kerahasiaan', 'physical_location' => 'Lokasi penyimpanan',
+        'code' => 'Kode', 'parent_id' => 'Induk', 'role_id' => 'Peran', 'unit_id' => 'Unit kerja',
+        'retention_schedule_id' => 'Jadwal retensi', 'is_active' => 'Status akun',
+        'active_years' => 'Masa aktif', 'inactive_years' => 'Masa inaktif',
+        'final_disposition' => 'Nasib akhir', 'notes' => 'Catatan',
+    ],
+];

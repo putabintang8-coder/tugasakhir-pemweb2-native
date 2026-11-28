@@ -1,0 +1,6 @@
+/vendor/
+/.env
+/AKUN-LOKAL.txt
+/.phpunit.cache/
+/storage/*/*
+!/storage/*/.gitkeep
